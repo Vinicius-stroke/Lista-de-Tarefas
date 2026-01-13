@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Tarefas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+
+    <div class="bg-white p-6 rounded-xl shadow-lg w-full max-w-md">
+        <h1 class="text-2xl font-bold text-center mb-6">
+            Lista de Tarefas
+        </h1>
+
+        <!-- Campo visual (sem funcionalidade) -->
+        <div class="flex gap-2 mb-4">
+            <input
+                id="inputTexto" 
+                type="text" 
+                placeholder="Digite uma tarefa"
+                class="flex-1 border rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+            >
+            <button class="bg-blue-500 text-white px-4 rounded-lg" id="btnInput">
+                Adicionar
+            </button>
+        </div>
+
+        <!-- Lista -->
+        <ul class="space-y-3" id="resultado">
+        </ul>
+          
+    </div>
+
+</body>
+<script>
+    const texto = document.getElementById('inputTexto')
+    const btn = document.getElementById('btnInput')
+    const resultado = document.getElementById('resultado')
+    
+    btn.addEventListener('click', function(e){
+        const input = texto.value.trim()
+        if(input === ''){
+            console.log('Digite uma tarefa')
+            return
+        }
+
+        const li = document.createElement('li')
+        li.textContent = input
+        li.className =` 
+            bg-gray-100
+            p-3
+            rounded-lg
+            mb-2
+            flex
+            justify-between
+            items-center 
+            `
+        const btnExcluir = document.createElement('button')
+        btnExcluir.textContent = 'Excluir'
+        btnExcluir.className = ` 
+            bg-red-500
+            text-white
+            px-3
+            py-1
+            rounded-lg
+            hover:bg-red-600
+            transition 
+            `
+        btnExcluir.addEventListener('click', function(){
+            li.remove()
+        })
+        li.appendChild(btnExcluir)
+        resultado.appendChild(li)
+    })
+</script>
+</html>
